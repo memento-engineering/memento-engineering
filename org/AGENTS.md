@@ -102,6 +102,16 @@ debugger half of "lenny debugs the_grid." Its packages are prefixed `leonard_*` 
   path** (it writes `.beads/last-touched` and self-triggers the watcher). Crucially, **a live Gas City
   (`gc`) still runs and assumes a single writer per bead** — any experiment against live convergence
   traffic is strictly read-only; never reconcile or mutate beads gc owns.
+- **Landing a pull request by hand.** Read a repository's required checks, and whether it queues,
+  from its rulesets (`gh api repos/<owner>/<repo>/rulesets`), never from memory. On a queued base,
+  `gh pr merge N --auto` enqueues; `--squash` answers that the merge strategy is set by the merge
+  queue, and `--delete-branch` is refused. Enqueued is not merged: read `mergeQueueEntry { state
+  position }` through GraphQL, because `autoMergeRequest` reads null once the pull request is in
+  the queue. Take the merge commit only once the pull request reads MERGED. A failed `merge_group`
+  run dequeues the pull request silently while its own checks stay green: find it with
+  `gh run list --event merge_group`, and `gh pr merge N --auto` enqueues it again. A published
+  branch that falls behind main takes main by a merge, never a rebase: branch from its pushed
+  commit, merge main, and push the result as a fast-forward.
 
 ## Working with the owner
 
@@ -127,6 +137,21 @@ How the owner (Nico) works with agents. Each rule is a correction he gave more t
 - **Vocabulary.** Say refine, refinement or triage for backlog work, never "groom". Say approve,
   approved or approval for the human gate on a deferred bead, never "bless". Say "decisions
   register" or "register" for `docs/decisions/`.
+- **A ruling on how the owner works is not a station feature.** When the owner says how he works
+  or what he may use, ask whether he wants the station to do it automatically before filing a bead
+  that does. On 2026-12-06 he had an always-on adversary lane removed that had been built from his
+  remark that he uses such models adversarially: "I'll employ it when I feel like it."
+- **Search before asserting absence.** Before telling the owner that a capability, convention, tool
+  or library does not exist, search for it: the roster's bead stores (closed beads too), the
+  registers, pub.dev's search API, and the web for language and framework conventions. Search by
+  single distinctive tokens from several angles, and trust an empty result only once the search is
+  shown to work: a wrong flag or a capped result reads exactly like no prior art. When something
+  really is missing, say what was searched so the claim can be checked.
+- **A failure is diagnosed by replaying it, not by a plausible cause.** When a launch, discovery or
+  connection fails and the code runs a chain of probes (a resolver, a lookup, an HTTP probe), run
+  that chain by hand one step at a time and report the first link that fails. Only then name an
+  environmental cause such as an operating-system permission, a locked device or the network. An
+  errno in a log plus a likely story is not a diagnosis.
 - **The zsh traps.** Never name a zsh variable `path`: it is tied to `PATH`, and assigning it in a
   loop makes every later command unresolvable. zsh does not word-split an unquoted variable, so
   `set -- $var` yields one argument; pass explicit arguments to a function, or split with `${=var}`

@@ -1,8 +1,8 @@
 # Filing for a grid station
 
 Read this when the repository's beads are built by a grid station (lunar runs
-one over the organization's repositories). The station grades each bead before
-it builds it, and holds any bead that fails.
+one over the organization's repositories). The station reviews each bead before
+it builds it, and holds any bead a finding holds.
 
 ## What the station adds
 
@@ -62,16 +62,19 @@ it builds it, and holds any bead that fails.
 
 A held bead carries its reason in two places:
 - its notes, when the refiner seat left it for the owner;
-- the station's lane results, at `<station home>/attempts/<attempt>/readiness/<lane>/<hash>/result.json`
-  (find them with `grep -l <bead-id> -r attempts --include=result.json`). Each
-  holds a grade and a rationale; the rationale names what is missing.
+- the station's lane results, at `<station home>/attempts/<attempt>/<step path>/<incarnation>/result.json`,
+  beside the lane's brief, `out.log` and `err.log` (find them with
+  `grep -l <bead-id> -r attempts --include=result.json`). The station's records,
+  its log and `status` cut a long rationale, ending it with `…[cut from N code
+  points]`; `result.json` holds it whole.
 
-| Held by | Grade | Usual meaning | Fix |
-|---|---|---|---|
-| intake | F | No acceptance criteria, or no validation plan | Write the missing field |
-| critic | D | One axis fails: scope, done-ness, constraints or approach | Fix that axis in the design or acceptance |
-| critic-adversary | D or E | The same axes, judged more strictly; often "two changes, split it" | Split by the independence test, or decide the open call |
-| either | F | Not a coding job: a question, a ruling, an epic | Ask the owner, or retype and decompose |
+A lane returns findings, each with a severity (BLOCKER, MAJOR, MINOR or NIT), a
+place and a receipt, and a rationale; never a letter grade
+(grid#no-lane-schema-record-or-line-carries-a-letter-grade). In readiness, the
+intake is deterministic: it holds a bead with no type the station builds, no
+description, no acceptance criteria or no validation plan. The critic holds a
+bead on a BLOCKER or MAJOR (a load-bearing call left open, two changes in one, a
+contradicted register entry), and a MINOR holds it for one round.
 
 - Read the rationale for the divergence it names. "Two agents would differ on X"
   means decide X, in the design.

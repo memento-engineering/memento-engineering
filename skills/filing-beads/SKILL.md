@@ -13,7 +13,7 @@ description: >-
 compatibility: Requires the bd CLI, run from inside the repository whose store holds the bead. The decisions CLI is used where the repository keeps a register.
 metadata:
   author: memento-engineering
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Filing beads
