@@ -43,11 +43,13 @@ Write what you know, keep it out of the ready queue, and move on.
 bd create --actor <you> --type <type> --priority 3 \
   --title "<the change, as a sentence>" \
   --description "<what prompted it, what you know, what is undecided>" \
-  --defer +30d --labels draft
+  --status deferred --labels draft
 ```
 
-- `--defer` keeps it out of `bd ready` and out of any station's admission; the
-  `draft` label says why.
+- `--status deferred` keeps it out of `bd ready` and out of any station's admission;
+  the `draft` label says why. Give it no date: from bd 1.4, once a `--defer` or
+  `--until` date has passed, the next `bd ready` anybody runs reopens the bead, and
+  a station builds the draft.
 - Put open questions in the description as questions. Do not invent answers to
   make it look finished.
 - Tell the person you captured it, with its id.
