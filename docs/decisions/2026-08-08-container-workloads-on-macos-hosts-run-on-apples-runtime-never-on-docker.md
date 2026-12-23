@@ -8,7 +8,7 @@ consulted: []
 informed: []
 register:
   spec: 1
-  slug: "container-workloads-run-on-apples-container-runtime-never-on-docker"
+  slug: "container-workloads-on-macos-hosts-run-on-apples-runtime-never-on-docker"
   surfaces:
     - "roster:AGENTS.md"
     - "roster:CLAUDE.md"
@@ -20,12 +20,12 @@ register:
   legacy-id: null
 ---
 
-# Container workloads run on Apple's container runtime, never on Docker
+# Container workloads on the org's macOS hosts run on Apple's runtime, never on Docker
 
 ## Context and Problem Statement
 
-The org's hosts are macOS machines that also run the station, its agents and
-the owner's own work. Docker Desktop's daemon held a large share of their memory
+The org's macOS hosts also run the station, its agents and the owner's own
+work. Docker Desktop's daemon held a large share of their memory
 and CPU whether or not a container ran. Apple's `container` CLI runs OCI images
 as light virtual machines and pulls the same images.
 
@@ -42,6 +42,10 @@ runs under Apple's `container` CLI. Docker is not started for new work.
 with its memory and CPU capped (`--memory`, `--cpus`), and is reached at its own
 address as `container ls` lists it, not assumed published on localhost. The
 owner may amend D2 without touching D1.
+
+This entry does not rule the owner's Linux machine, where Apple's runtime does not
+exist. grid's register rules the containers it runs there, on rootless podman
+(grid#linux-ci-jobs-run-in-a-fresh-container-on-the-owners-linux-machine).
 
 ### Consequences
 
