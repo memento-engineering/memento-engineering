@@ -11,6 +11,20 @@ the change comes back later, each new round gets a short comment of its own.
 3. Write for a person. The data stays in beads, and no agent takes its input
    from this comment.
 
+Before you call something open, check it:
+
+- **The change may already answer it.** The record often keeps a finding open
+  after the code or the documentation has settled it. Leave it out, or say that
+  the change covers it.
+- **A follow-up is not open here.** Say that it was filed, apart from what is
+  open.
+- **A missing test is not a bug.** Say what isn't tested. Don't say that the
+  software does the wrong thing.
+
+Give a number only when you have counted, and leave out points that matter only
+to whoever wrote the plan. Call the steps "review of the plan" and "review of the
+code", whatever the record calls them.
+
 Take what is open from the findings themselves, not from a line that counts
 them. lenny#224's description said "0 MAJOR" while its bead held an open MAJOR
 finding.

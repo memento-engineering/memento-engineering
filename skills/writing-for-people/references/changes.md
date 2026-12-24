@@ -8,8 +8,10 @@ become the squash commit's message, so they have to read well in `git log`.
 3. Describe behavior the reader would notice, not files or classes.
 4. Use no headings, bold or folded sections.
 5. Mention testing only when something wasn't tested.
-6. Signal a breaking change with the conventional commit syntax, and say what
-   the reader has to do.
+6. Signal a breaking change with the conventional commit syntax: `!` before the
+   colon in the title, and a line that says what the reader has to do. Take
+   commands, and their order, from the documentation in the change. When it
+   doesn't give the order, name the commands and don't invent one.
 7. Put git trailers in one last paragraph, with no blank line inside it. Git
    reads only that paragraph. On a station, code writes them, except the one for
    a breaking change.
