@@ -20,7 +20,8 @@ register:
   updates:
     - power_station#a-mechanical-lookup-is-a-vended-command-with-a-bounded-output
   obsoleted-by: null
-  updated-by: []
+  updated-by:
+    - a-tool-we-own-carries-its-own-instructions-and-a-skill-only-introduces-it
   bead: org-pee
   legacy-id: null
 ---
