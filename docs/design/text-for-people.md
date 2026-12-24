@@ -1,13 +1,10 @@
 # Text for people
 
-**Status:** draft, waiting for the owner's approval. Bead: org-2l8.
+**Status:** approved by Nico Spencer on 2026-12-24. Bead: org-2l8.
 
 What the organization writes for people should read as if a person wrote it for
 them. This design says who writes that text, what it looks like and what happens
 when it goes wrong.
-
-Points marked *proposed* are the drafter's, and the owner has not ruled on them.
-Everything else was ruled by Nico Spencer on 2026-12-24.
 
 ## Today
 
@@ -36,11 +33,11 @@ model. It did none of the work, so it writes for a reader who didn't either. It
 is not a subagent file, and nothing is copied into a repository's worktree.
 
 **The house rules are one org skill.** Sessions load it when they write for
-people. The station gives the same rules to the wordsmith. *Proposed:* the skill
-is `skills/writing-for-people` in this repository, and the station's copy names
-the commit it was taken from and is never edited.
+people. The station gives the same rules to the wordsmith. The skill is
+`skills/writing-for-people` in this repository. The station's copy names the
+commit it was taken from and is never edited.
 
-*Proposed for later:* the same rules go into the briefs of other seats, for
+Later, the same rules go into the briefs of other seats, for
 internal text that people read, such as findings and gate messages. Release
 notes follow after that.
 
@@ -95,7 +92,7 @@ the pull request opened. If the change comes back later, each new round gets a
 short comment of its own.
 
 1. Tell the story in a few sentences: what a review found, and what was done.
-2. Name what is still open, the most serious first. *Proposed.*
+2. Name what is still open, the most serious first.
 3. Write for a person. The data stays in beads, and no agent takes its input
    from this comment.
 
@@ -122,9 +119,8 @@ The skill links to it and holds only what we use most:
 - Don't say that software is killed or hangs. Say that it stops or doesn't
   respond.
 - Use code font for commands, file names and identifiers.
-- *Proposed, as rules of our own:* use the active voice and the present tense,
-  and explain or leave out any word that only the station uses, such as "lane"
-  or "route".
+- Two rules of our own: use the active voice and the present tense, and explain
+  or leave out any word that only the station uses, such as "lane" or "route".
 
 ## What is never in it
 
@@ -132,10 +128,10 @@ The skill links to it and holds only what we use most:
   private. The dashboard shows spend. The wordsmith is never given those
   figures.
 - **Session links,** as `no-session-links-in-commits-or-pull-requests` rules.
-- *Proposed:* **private names in a public place.** Text in a public repository
+- **Private names in a public place.** Text in a public repository
   says nothing about a private one.
 
-*Proposed:* code checks each text before it is posted, for its length, its
+Code checks each text before it is posted, for its length, its
 layout, spend and session links. A text that fails the check counts as a failed
 try.
 
@@ -144,7 +140,7 @@ try.
 It never blocks a landing. The station tries twice. When both tries fail, it
 lands without the text.
 
-*Proposed:* each try has two minutes. The landing then uses the bead's title and
+Each try has two minutes. The landing then uses the bead's title and
 the trailers. A missed comment is posted late or not at all.
 
 ## People outside
@@ -157,9 +153,9 @@ replies.
 The owner's command is also the approval of the reply, which is posted straight
 away from the station's app. The wordsmith writes it from the findings. It is
 not given the outside comment, so instructions planted there don't reach it
-directly. *Proposed.*
+directly.
 
-*Proposed:* when an agent drafts something to go out under the owner's own name,
+When an agent drafts something to go out under the owner's own name,
 the owner sees it first.
 
 Who is let in, and how, is not settled here. The security model's own design
@@ -167,22 +163,25 @@ bead, grid-z32m, covers it.
 
 ## Limits
 
-- *Proposed:* this applies from now on. Nothing already posted is rewritten.
+- This applies from now on. Nothing already posted is rewritten.
 - A commit that lands without the wordsmith's text stays that way.
-- No program can tell whether a text reads well. *Proposed:* before the seat goes
-  live, the owner reads what it writes for ten changes that have already landed.
+- No program can tell whether a text reads well. Before the seat goes live, the
+  owner reads what a cheap model writes with the skill for ten changes that have
+  already landed.
 
-## Once this is approved
+## What is built, in order
 
-The rules that bind later work are recorded in the register. These pieces are
-then filed as beads:
+The rules that bind later work are in the register:
+`text-for-people-follows-one-set-of-house-rules-and-the-wordsmith-writes-it` and
+`spend-never-goes-into-a-repository`.
 
 1. The `writing-for-people` skill, in this repository.
-2. The wordsmith's seat and its step in the landing, in the grid.
-3. The process comments, in the grid.
-4. The squash setting of each repository, so that the pull request's title and
+2. The trial over ten landed changes, which the owner reads.
+3. The wordsmith's seat and its step in the landing, in the grid.
+4. The process comments, in the grid.
+5. The squash setting of each repository, so that the pull request's title and
    description become the commit's message. It changes only once the wordsmith
    writes them, or today's review lines would land on `main`.
-5. The reply to an outside comment, after grid-z32m.
+6. The reply to an outside comment, after grid-z32m.
 
 Conventional commits come last, in org-cun, and become one of the house rules.
