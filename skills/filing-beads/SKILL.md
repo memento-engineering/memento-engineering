@@ -13,7 +13,7 @@ description: >-
 compatibility: Requires the bd CLI, run from inside the repository whose store holds the bead. The decisions CLI is used where the repository keeps a register.
 metadata:
   author: memento-engineering
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Filing beads
@@ -82,7 +82,9 @@ its meaning, and `bd types --sections` for the sections each type requires. Two
 changes are independent when each has its own acceptance criteria and either can
 ship and be reverted alone; independent changes are two beads, linked with
 `bd dep add` when one must land first. A question ("should we…", "investigate
-whether…") is a `spike` or a `decision`, not a change to build.
+whether…") is a `spike` or a `decision`, not a change to build. When the owner has
+to approve how it looks, feels or behaves, it waits on a `design` bead: read
+[references/design-beads.md](references/design-beads.md).
 
 **3. Load-bearing calls.** List every place two agents could diverge: what done
 means, where the change lives, which of two designs, what happens on failure.

@@ -85,7 +85,7 @@ if not desc.strip(): fails.append("no description")
 if not acc.strip(): fails.append("no acceptance criteria")
 if grid and not plan.strip(): fails.append("no validation plan in metadata (the station's intake holds the bead)")
 for m in missing: warns.append(f"bd lint: missing section {m} (bd types --sections)")
-if btype in ("epic", "decision", "gate", "molecule", "message"):
+if btype in ("epic", "decision", "design", "gate", "molecule", "message"):
     warns.append(f"type {btype!r} is not one the station builds")
 
 # Acceptance shape.

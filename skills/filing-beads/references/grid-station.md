@@ -19,6 +19,9 @@ it builds it, and holds any bead a finding holds.
 - **Intake.** Before any model reads the bead, a deterministic check holds it
   unless it has a type the station builds, a description, acceptance criteria and
   a validation plan. Lint with `scripts/lint-bead.sh --grid`.
+- **Merging.** The station merges its own work once the checks pass, and no check
+  sees whether it looks right. Work whose design the owner has to approve is
+  blocked by a `design` bead, which no station builds: see design-beads.md.
 - **Approval.** The station builds a bead once it is approved: after its
   readiness review passes, the station stamps it itself. A bead filed open while
   the station runs can be picked up within minutes; file it deferred if it must
