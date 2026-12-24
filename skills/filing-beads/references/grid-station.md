@@ -24,6 +24,28 @@ it builds it, and holds any bead a finding holds.
   the station runs can be picked up within minutes; file it deferred if it must
   wait.
 
+## Filing from your own clone
+
+A design session usually runs in a person's own clone. The station works in a
+clone of its own and never reads or moves yours
+(grid#a-substation-is-the-stations-own-clone-of-its-repository-and-a-persons-checkout-is-never-touched).
+
+- **File where you are.** Both clones resolve to one bead store, so a bead filed
+  with bd in your clone is in the station's store at once. There is nothing to
+  push or sync, and nothing to file in the station's clone.
+- **The station builds from `origin/main`.** It sees no uncommitted file, no
+  unpushed commit and no branch of yours. A decision entry, a design document or
+  code that the bead cites must be on `origin/main` before the bead is opened;
+  until then keep the bead deferred, or put what it needs in the bead's own text.
+- **Read the code the station will read.** `git fetch`, and take every
+  `path:line` from `origin/main`. Your clone may be behind.
+- **Opening a bead starts work.** While a design is being discussed, file its
+  beads deferred, with the `draft` label and no date. Open them when the person
+  says the design is settled, a blocker's dependency edge wired first.
+- **A store that does not answer is not an empty store.** A repository's store
+  may be served from another machine. If bd cannot reach it, or lists no beads
+  where there should be some, say so and stop. Never run `bd init` to get past it.
+
 ## Writing the plan
 
 - **Cover the consumers, not only the edited packages.** A change to a public
