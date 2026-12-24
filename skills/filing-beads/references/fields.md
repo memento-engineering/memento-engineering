@@ -13,7 +13,8 @@ Not "Fix close bug", and not a question.
 ## Type and priority
 
 - Run `bd types` for the types this store accepts and what each means. Most work
-  is `task`, `bug` or `feature`; a question is a `spike` or a `decision`.
+  is `task`, `bug` or `feature`; a question is a `spike` or a `decision`; a design
+  the owner approves is a `design` (design-beads.md).
 - Run `bd types --sections` for the sections each type requires. `bd lint`
   checks them. A `bug`, for example, requires `## Steps to Reproduce`.
 - Priority 0 (drop everything) to 4 (someday). Most work is 2.
