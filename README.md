@@ -4,7 +4,7 @@ memento's **org decision register** — the decisions that govern the whole rost
 one repository.
 
 A decision that shapes a single repo lives in that repo's own `docs/decisions/`. A decision that
-reaches across repos — how every repo records decisions, what the umbrella's `CLAUDE.md` carries,
+reaches across repos — how every repo records decisions, what the umbrella's `AGENTS.md` carries,
 how legacy registers convert — lives here. The split is not bookkeeping: a register's `surfaces`
 are resolved from the repo that holds it, so an entry filed in the wrong repo cannot be checked
 from a clean checkout. See

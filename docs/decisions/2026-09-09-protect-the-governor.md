@@ -8,7 +8,6 @@ register:
   spec: 1
   slug: protect-the-governor
   surfaces:
-    - "CLAUDE.md"
     - "AGENTS.md"
   obsoletes: []
   updates: []

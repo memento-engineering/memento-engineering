@@ -1,6 +1,6 @@
 # Org-wide Agent Instructions
 
-Install from the memento-engineering repository root: `ln -sfn "$PWD/org/AGENTS.md" ../CLAUDE.md`
+Install from the memento-engineering repository root: `ln -sfn "$PWD/org/AGENTS.md" ../AGENTS.md`
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -9,8 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `engineering.memento/` is an **umbrella checkout of the `memento.engineering` org** (GitHub
 `memento-engineering`, custom domain `memento.engineering`). It is **not itself a git repo** —
 each subdirectory is an independent clone with its own remote, branch, `.beads/` tracker, and
-`CLAUDE.md`. There is nothing to commit, gitignore, or build at this level. Per-repo instructions
-live in each repo's own `CLAUDE.md`; **this file is the map between them + the invariants that hold
+`AGENTS.md`. There is nothing to commit, gitignore, or build at this level. Per-repo instructions
+live in each repo's own `AGENTS.md`; **this file is the map between them + the invariants that hold
 everywhere.**
 
 ## The bet
@@ -82,7 +82,7 @@ debugger half of "lenny debugs the_grid." Its packages are prefixed `leonard_*` 
   `switch` expressions** as house style; **Fakes, not mocks**; pure logic tested before IO is wired;
   doc comments on public API; no `print` in lib code; shared lints (`strict-casts`/`-inference`/
   `-raw-types`, `prefer_single_quotes`, `unawaited_futures`, `avoid_print`). Riverpod is a *consumer*
-  choice — genesis's `tree` core is its own owner/sink (per-repo CLAUDE.md gives the exact Riverpod
+  choice — genesis's `tree` core is its own owner/sink (per-repo AGENTS.md gives the exact Riverpod
   flavor; they differ).
 - **Terminology — non-negotiable:**
   - **"extension," never "plugin"** (genesis A21, the_grid A33) in memento code, docs, and names. The

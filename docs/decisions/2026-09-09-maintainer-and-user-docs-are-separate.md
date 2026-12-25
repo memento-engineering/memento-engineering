@@ -9,7 +9,6 @@ register:
   slug: maintainer-and-user-docs-are-separate
   surfaces:
     - "README.md"
-    - "CLAUDE.md"
     - "AGENTS.md"
     - "roster:README.md"
     - "roster:CLAUDE.md"

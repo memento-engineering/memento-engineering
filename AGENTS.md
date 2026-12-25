@@ -1,7 +1,6 @@
 # Agent Instructions — `memento-engineering`
 
-The org decision register. This is the ONE agent doc for this repo; `CLAUDE.md`
-imports it.
+The org decision register. This is the ONE agent doc for this repo.
 
 **This repo is PUBLIC, and it holds no code.** It is memento's register of decisions that govern
 the whole roster rather than any one repository.
