@@ -8,7 +8,6 @@ register:
   spec: 1
   slug: agent-instructions-have-one-source
   surfaces:
-    - "CLAUDE.md"
     - "AGENTS.md"
     - "roster:CLAUDE.md"
     - "roster:AGENTS.md"
