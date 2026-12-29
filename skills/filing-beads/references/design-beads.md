@@ -45,29 +45,61 @@ bd dep add <build-bead> <design-bead> --actor <you>   # the build waits on it
 
 ## Work on one
 
-1. Draft the design as a file in the repository, where that repository keeps
-   its designs, and land it as a draft on `main`: a station's clone sees nothing else.
-2. Link it from the bead, by its path from the repository's root:
-   `bd update <id> --append-notes "Draft: docs/concepts/<name>.html"`.
+A session with the owner designs and prototypes. A station implements or finishes
+the work, unless the owner says the session builds it.
+
+1. Make the branch `design/<bead-id>` in the bead's repository, in a worktree of
+   its own, and put the document there with any prototype. It may have forks. Push
+   it, and never merge it into `main`.
+2. Name it on the bead:
+   `bd update <id> --actor <you> --append-notes "Draft: <path> on the branch design/<id>"`.
 3. Show it to the owner. Change the file, not the bead, until they approve it.
+4. Record each ruling as it is given, in the owner's words, in the document and in
+   the bead's notes.
 
 ## Approve one
 
-Only the owner approves. When they have said so, close the bead with their word
-and the artifact:
+Only the owner approves. When they have said so, in this order:
 
-```bash
-bd close <id> --actor <you> --reason "Approved by the owner on <date>: <path>"
-```
+1. Tag the approved commit and push the tag. The tag has the branch's name, so
+   write both in full in every push, fetch and delete:
+   `git push origin <commit>:refs/tags/design/<id>`.
+2. Write the document's path, the tag and the commit on the design bead.
+3. Record in the register every rule of the design that later work must follow.
+4. Give each bead that waits on the design what it needs (below), then close the
+   design bead with the owner's words:
 
-Closing releases every bead blocked by it, and a station may start on one within
-minutes. So before closing, give each blocked bead the approved file's path, and
-rewrite whatever the design changed in its description and acceptance.
+   ```bash
+   bd close <id> --actor <you> --reason "Approved by the owner on <date>: <path> at refs/tags/design/<id>"
+   ```
+
+   Closing releases every bead blocked by it, and a station may start on one within
+   minutes.
+5. Remove the worktree. Once `git ls-remote origin refs/tags/design/<id>` shows the
+   approved commit, delete the branch and its forks:
+   `git push origin --delete refs/heads/design/<id>`.
 
 - Never close one to tidy up, or because a draft exists. A design nobody wants
   any more: ask the owner, and first cut or close the beads that wait on it.
-- A design that also sets a rule for later work gets a register entry too.
 - An approved design that changes later is a new design bead, not a reopened one.
+  It says what it replaces, and each open build bead's edge is moved to it.
+
+**When the session builds and lands the work itself,** it files no build beads. The
+design bead stays open until the work is merged, and its close reason names the
+approval and the merge.
+
+## What a build bead carries
+
+- One change, blocked by the design bead: `bd dep add <build-bead> <design-bead>`.
+  For a design in another repository's store the edge is
+  `external:<substation>:<bead-id>`.
+- **For now, everything it needs in its own text,** as any other bead, with the tag
+  and the path of the design. A station reads `origin/main` and cannot read a
+  design yet.
+- Once the running station fetches designs (grid-9uhs) and lets such beads in
+  (grid-07ud), a build bead can be thin: a title, the change in a sentence or two,
+  the section of the design it builds, and the edge. Do not file thin ones before
+  that: they are held.
 
 ## Work that only needs a look
 

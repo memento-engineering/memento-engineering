@@ -37,11 +37,16 @@ clone of its own and never reads or moves yours
   with bd in your clone is in the station's store at once. There is nothing to
   push or sync, and nothing to file in the station's clone.
 - **The station builds from `origin/main`.** It sees no uncommitted file, no
-  unpushed commit and no branch of yours. A decision entry, a design document or
+  unpushed commit and no branch of yours. A decision entry or
   code that the bead cites must be on `origin/main` before the bead is opened;
   until then keep the bead deferred, or put what it needs in the bead's own text.
+  An approved design is never on `main`: it is under its tag, and the bead's own
+  text carries what it needs from it (design-beads.md).
 - **Read the code the station will read.** `git fetch`, and take every
   `path:line` from `origin/main`. Your clone may be behind.
+- **A session with the owner designs, and the station builds.** The session
+  prototypes and hands over; the station implements or finishes, unless the owner
+  says the session builds it.
 - **Opening a bead starts work.** While a design is being discussed, file its
   beads deferred, with the `draft` label and no date. Open them when the person
   says the design is settled, a blocker's dependency edge wired first.
