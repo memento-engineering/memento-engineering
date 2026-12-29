@@ -15,7 +15,8 @@ register:
   obsoletes: []
   updates: []
   obsoleted-by: null
-  updated-by: []
+  updated-by:
+    - a-design-lives-on-its-own-branch-and-under-a-tag-once-the-owner-approves-it
   bead: null
   legacy-id: null
 ---
