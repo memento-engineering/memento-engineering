@@ -102,6 +102,9 @@ debugger half of "lenny debugs the_grid." Its packages are prefixed `leonard_*` 
   path** (it writes `.beads/last-touched` and self-triggers the watcher). Crucially, **a live Gas City
   (`gc`) still runs and assumes a single writer per bead** — any experiment against live convergence
   traffic is strictly read-only; never reconcile or mutate beads gc owns.
+- **A broken main takes only its fix.** Before you land anything, see that the required checks pass on
+  main's newest commit. While one fails, nothing lands but the change that mends it, and that change
+  goes first (`memento-engineering#nothing-lands-on-a-broken-main-but-its-fix`).
 - **Landing a pull request by hand.** Read a repository's required checks, and whether it queues,
   from its rulesets (`gh api repos/<owner>/<repo>/rulesets`), never from memory: some of the org's
   repositories have a merge queue and some do not. `gh pr merge N --squash --auto` serves both. With
